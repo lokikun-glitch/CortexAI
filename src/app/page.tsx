@@ -27,9 +27,9 @@ const INITIAL_MESSAGE: ChatMessage = {
 };
 
 export default function Home() {
-  const [messages, setMessages]     = useState<ChatMessage[]>([INITIAL_MESSAGE]);
-  const [isLoading, setIsLoading]   = useState(false);
-  const [cmdOpen, setCmdOpen]       = useState(false);
+  const [messages, setMessages]   = useState<ChatMessage[]>([INITIAL_MESSAGE]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [cmdOpen, setCmdOpen]     = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const isEmptySession = messages.length === 1 && messages[0].id === 'initial';
@@ -96,7 +96,7 @@ export default function Home() {
     const blob = new Blob([text], { type: 'text/plain' });
     const url  = URL.createObjectURL(blob);
     const a    = document.createElement('a');
-    a.href = url; a.download = `cortexai-${new Date().toISOString().slice(0,10)}.txt`;
+    a.href = url; a.download = `cortexai-${new Date().toISOString().slice(0, 10)}.txt`;
     a.click(); URL.revokeObjectURL(url);
     toast.success('Conversation exported!');
   };
@@ -131,7 +131,7 @@ export default function Home() {
         aria-live="polite"
         aria-relevant="additions"
       >
-        <div className="max-w-2xl mx-auto px-4 py-6 min-h-full flex flex-col">
+        <div className="max-w-2xl mx-auto px-4 py-8 min-h-full flex flex-col">
 
           {/* Empty / Hero state */}
           <AnimatePresence>
@@ -150,7 +150,7 @@ export default function Home() {
 
           {/* Messages */}
           {!isEmptySession && (
-            <div className="flex flex-col pt-2">
+            <div className="flex flex-col pt-3">
               {messages.map(msg => (
                 <MessageBubble
                   key={msg.id}
@@ -172,9 +172,9 @@ export default function Home() {
       {/* Layer 3: Input bar */}
       <div className="relative flex-shrink-0" style={{ zIndex: 20 }}>
         {/* Fade mask above input */}
-        <div className="absolute bottom-full left-0 right-0 h-12 pointer-events-none"
-          style={{ background: 'linear-gradient(to top, rgba(8,11,20,0.95), transparent)' }} />
-        <div style={{ background: 'rgba(8,11,20,0.8)', backdropFilter: 'blur(20px)' }}>
+        <div className="absolute bottom-full left-0 right-0 h-16 pointer-events-none"
+          style={{ background: 'linear-gradient(to top, rgba(9,11,22,0.97), transparent)' }} />
+        <div style={{ background: 'rgba(9,11,22,0.82)', backdropFilter: 'blur(24px)' }}>
           <InputArea onSendMessage={handleSendMessage} isLoading={isLoading} />
         </div>
       </div>
